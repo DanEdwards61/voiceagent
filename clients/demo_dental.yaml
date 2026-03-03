@@ -1,0 +1,71 @@
+# ============================================================
+# VoiceAgent Client Configuration
+# Client: Bright Smile Dental
+# File: clients/demo_dental.yaml
+#
+# This file controls EVERYTHING about how the voice agent
+# behaves for this client. Edit this, redeploy, done.
+# ============================================================
+
+# ── Business Info ────────────────────────────────────────────
+business_name: "Bright Smile Dental"
+timezone: "America/Chicago"
+
+# ── Voice Settings ───────────────────────────────────────────
+# AWS Polly voices (built into Twilio, no extra cost):
+#   Polly.Joanna (female, US), Polly.Matthew (male, US)
+#   Polly.Amy (female, UK), Polly.Brian (male, UK)
+voice: "Polly.Joanna"
+
+# ── Call Behavior ────────────────────────────────────────────
+greeting: "Thank you for calling Bright Smile Dental."
+transfer_number: "+15551234567"    # Human fallback number
+
+# ── Skills ───────────────────────────────────────────────────
+skills:
+
+  # ── Office Skill ─────────────────────────────────────────
+  office:
+    enabled: true
+    address: "456 Molar Ave, Springfield, IL 62702"
+    directions_hint: "We are on the corner of Molar and First Street, next to the Walgreens."
+    phone_display: "555-867-5309"
+    timezone: "America/Chicago"
+    hours:
+      monday:    "8:00 AM - 5:00 PM"
+      tuesday:   "8:00 AM - 5:00 PM"
+      wednesday: "8:00 AM - 7:00 PM"   # late night
+      thursday:  "8:00 AM - 5:00 PM"
+      friday:    "8:00 AM - 3:00 PM"   # early close
+      saturday:  "9:00 AM - 1:00 PM"   # half day
+      sunday:    "closed"
+    holidays:
+      - date: "2025-12-25"
+        name: "Christmas Day"
+      - date: "2026-01-01"
+        name: "New Year's Day"
+      - date: "2026-07-04"
+        name: "Independence Day"
+
+  # ── Scheduling Skill ─────────────────────────────────────
+  scheduling:
+    enabled: true
+    provider: "google_calendar"     # options: google_calendar, calendly
+    slot_duration_minutes: 60
+    advance_booking_days: 30
+    confirmation_sms: true
+    google_calendar:
+      calendar_id: "REPLACE_WITH_YOUR_CALENDAR_ID"
+      service_account_file: "secrets/google_sa_demo_dental.json"
+    calendly:
+      api_token: "REPLACE_WITH_YOUR_CALENDLY_TOKEN"
+      event_type_uuid: "REPLACE_WITH_YOUR_EVENT_UUID"
+
+  # ── Feedback Skill ───────────────────────────────────────
+  feedback:
+    enabled: true
+    rating_scale: 5
+    questions:
+      - "How would you rate your overall experience at Bright Smile Dental today?"
+    sms_template: "Hi {name}, thanks for visiting Bright Smile Dental! How was your experience? Reply 1-5."
+    webhook_url: ""    # Optional: your CRM or analytics endpoint
